@@ -11,6 +11,76 @@ export  const movieIndex= async(req, res) => {
 
 }
 
+export const findByTitle= async(req,res)=>{
+    try{
+        const title=await Movies.find({title:req.params.title})
+        res.json(title)
+    }
+    catch(error){
+        res.status(500).json({message:error.message})
+    }
+}
+
+export const findByGenre= async(req,res)=>{
+    try{
+        const genre=await Movies.find({genre:req.params.genre})
+        res.json(genre)
+    }
+    catch(error){
+        res.status(500).json({message:error.message})
+    }
+}
+
+export const findByYear= async(req,res)=>{
+    try{
+        const year = Number(req.params.year);
+        const movie=await Movies.find({releaseYear:year})
+        res.json(movie)
+    }
+    catch(error){
+        res.status(500).json({message:error.message})
+    }
+}
+
+export const findByDirector= async(req,res)=>{
+    try{
+        const director=await Movies.find({director:req.params.director})
+        res.json(director)
+    }
+    catch(error){
+        res.status(500).json({message:error.message})
+    }
+}
+
+export const findByAboveRating= async(req,res)=>{
+    try{
+        const rating = Number(req.params.rating);
+        const ratingMovie=await Movies.find({rating:{$gte:rating}})
+        res.json(ratingMovie)
+    }
+    catch(error){
+        res.status(500).json({message:error.message})
+    }
+}
+
+export const findbyMultiFilter= async(req,res)=>{
+    try{
+        const rating=Number(req.body.rating)
+        const fromYear= Number(req.body.fromYear)
+        const ToYear= Number(req.body.ToYear)
+        const movieFilter=await Movies.find({
+            rating:rating,
+            releaseYear:{
+                $gt:fromYear,
+                $lt:ToYear
+            },
+        })
+        res.json(movieFilter)
+    }
+    catch(error){
+        res.status(500).json({message:error.message})
+    }
+}
 
 export  const movieCreate= async(req, res) => {
 
