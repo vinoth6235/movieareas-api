@@ -1,5 +1,5 @@
 import { model, Schema } from "mongoose";
-import { title } from "node:process";
+
 
 //create schema
 const schema=new Schema({

@@ -63,3 +63,14 @@ export  const movieDelete= async(req, res) => {
     res.status(500).json({message:error.message})
    }
 }
+
+export const findMovie=async (req,res)=>{
+    const movieId=req.params.id;
+    try{
+        const movie= await Movies.findById({_id:movieId})
+        res.status(200).json(movie)
+    }
+    catch(error){
+        res.status(500).json({message:error.message})
+    }
+}
